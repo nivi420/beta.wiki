@@ -18,6 +18,10 @@ EXPIRED - Do not allow to sign-up. Go to renewal page.
 SUSPEND - Can renew with out security deposit.
 CANCEL - Can renew but security deposit should be added. 
 Entire plan concept has to be changed.
+In payment Table - need a field for status if renewal plans are changed.
+planmaster - include field for identifying plan type by including renewal or register or both. Some plans might be for both or somemight be just for register/renewal. program to check this plan based on membership status 
+
+Change SELF & FEDEX in plan table and associated programs.
 
 Looks like security deposit & one time charge has to be moved out of plan. 
 Calculate all these amounts separately. 
