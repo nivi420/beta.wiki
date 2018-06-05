@@ -1,7 +1,14 @@
 Customer Status can be 
 1. PENDING - Status is pending when customer is added to the system. For card payments, the status get changed to ACTIVE immediately. If the customer do not pay or issue with payment, the status will remain PENDING. 
 2. ACTIVE - The status should remain active as long as the customer is active. 
-3. EXPIRED - Status will change to EXPIRED immediately after the expiry date. 
+3. EXPIRED - Status will change to EXPIRED immediately after the expiry date. Customer must pay within 7 days. 
+4. SUSPEND - Member wants to keep the account in suspended status. Security deposit will be with the library. 
+5. CANCEL - Membership cancelled. Security deposit will be refunded. 
 
 custStatus.php to do - 
-1. change the status from ACTIVE to EXPIRED on the date of expiry. 
+1. change the status from ACTIVE to EXPIRED on the date of expiry. Send reminder to pay. 
+2. Identify customers for which the plan is expiring in next 7 days. Send reminder to pay. 
+3. After 7 days, send email to change the status to SUSPEND and ask user to return the books. 
+
+signup.php to do - 
+1. when the customer enter the details, check for the email id and if it exists, take them directly to payment page after making necessary changes to custmaster/addressmaster/paymenttable.
