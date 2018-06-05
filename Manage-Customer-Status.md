@@ -14,7 +14,13 @@ signup.php to do -
 1. when the customer enter the details, check for the email id and if it exists, take them directly to payment page after making necessary changes to custmaster/addressmaster/paymenttable. 
 If customer status is PENDING, update the same cust id. Check what happened to the previous payment id. If it is still pending ( depending on what logic is put in response handler), update the same payment id or create new payment id. 
 
-EXPIRED - Do not allow to sign-up. 
+EXPIRED - Do not allow to sign-up. Go to renewal page. 
+SUSPEND - Can renew with out security deposit.
+CANCEL - Can renew but security deposit should be added. 
+Entire plan concept has to be changed.
+
+Looks like security deposit & one time charge has to be moved out of plan. 
+Calculate all these amounts separately. 
 
 All these require unique email id.
 
