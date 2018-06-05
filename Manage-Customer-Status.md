@@ -11,4 +11,13 @@ custStatus.php to do -
 3. After 7 days, send email to change the status to SUSPEND and ask user to return the books. 
 
 signup.php to do - 
-1. when the customer enter the details, check for the email id and if it exists, take them directly to payment page after making necessary changes to custmaster/addressmaster/paymenttable.
+1. when the customer enter the details, check for the email id and if it exists, take them directly to payment page after making necessary changes to custmaster/addressmaster/paymenttable. 
+If customer status is PENDING, update the same cust id. Check what happened to the previous payment id. If it is still pending ( depending on what logic is put in response handler), update the same payment id or create new payment id. 
+
+EXPIRED - Do not allow to sign-up
+
+renewal.php 
+Do not allow PENDING status to renew. redirect to payment page with old plan details or ask them to choose new plan
+
+response handler - 
+Check if the status is aborted/failure - what status to be updated. 
