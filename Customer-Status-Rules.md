@@ -15,18 +15,16 @@ Case 3 : Customer returns the book and cancel the account - CANCEL & Refund the 
 Related programs : 
 
 custStatus.php to do - 
-1. change the status from ACTIVE to EXPIRED on the date of expiry. Send reminder to pay. 
+1. change the status from ACTIVE to EXPIRED on the date of expiry.
 2. Identify customers for which the plan is expiring in next 7 days. Send reminder to pay. 
-3. After 7 days, send email to change the status to SUSPEND and ask user to return the books. 
-
+3. Change account from ACTIVE to EXPIRE to ONHOLD/CANCEL based on the rules. 
+ 
 signup.php to do - 
-1. when the customer enter the details, check for the email id and if it exists, take them directly to payment page after making necessary changes to custmaster/addressmaster/paymenttable. 
 If customer status is PENDING, update the same cust id. Check what happened to the previous payment id. If it is still pending ( depending on what logic is put in response handler), update the same payment id or create new payment id. 
+EXPIRED - Show notification that the user already exists, show the login page (No need to do it now, but later logic). payment as per rules. 
+SUSPEND - Show notification that the user already exists, show the login page (No need to do it now, but later logic). payment as per rules. 
+CANCEL - Show notification that the user already exists, show the login page (No need to do it now, but later logic). payment as per rules. 
 
-EXPIRED - Do not allow to sign-up. Go to renewal page. 
-SUSPEND - Can renew with out security deposit.
-CANCEL - Can renew but security deposit should be added. 
-Entire plan concept has to be changed.
 In payment Table - need a field for status if renewal plans are changed.
 planmaster - include field for identifying plan type by including renewal or register or both. Some plans might be for both or somemight be just for register/renewal. program to check this plan based on membership status 
 
@@ -36,9 +34,6 @@ Looks like security deposit & one time charge has to be moved out of plan.
 Calculate all these amounts separately. 
 
 All these require unique email id.
-
-renewal.php 
-Do not allow PENDING status to renew. redirect to payment page with old plan details or ask them to choose new plan
 
 response handler - 
 Check if the status is aborted/failure - what status to be updated. 
